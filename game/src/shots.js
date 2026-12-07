@@ -11,6 +11,7 @@ export function shotFromLocation() {
   if (shot === 'cover') {
     return {
       shot,
+      camera: null,
       patch: {},
       msg: null,
       objectiveStep: 0,
@@ -20,6 +21,9 @@ export function shotFromLocation() {
   if (shot === 'play') {
     return {
       shot,
+      // Zoomed framing: the open chest fills the frame, so this shot reads
+      // as a different moment from the full-scene cover, not a repeat.
+      camera: { cx: 916, cy: 560, z: 1.7 },
       patch: {
         step: 3,
         bookOpen: true,
@@ -39,6 +43,11 @@ export function shotFromLocation() {
   if (shot === 'puzzle') {
     return {
       shot,
+      // Zoomed framing: the drying line and the indigo cloth fill the frame,
+      // the wax motif and thief's mark big and readable. cx 950 (not 1060)
+      // keeps the IBU RATNA pill whole at the left edge and the scene's
+      // right edge inside the frame, so no label is clipped.
+      camera: { cx: 950, cy: 300, z: 1.7 },
       patch: {
         step: 3,
         bookOpen: true,
@@ -61,6 +70,7 @@ export function shotFromLocation() {
   if (shot === 'end') {
     return {
       shot,
+      camera: null,
       patch: {
         step: 5,
         bookOpen: true,
@@ -75,5 +85,5 @@ export function shotFromLocation() {
     };
   }
 
-  return { shot: null, patch: {}, msg: null, objectiveStep: 0 };
+  return { shot: null, camera: null, patch: {}, msg: null, objectiveStep: 0 };
 }

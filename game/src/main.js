@@ -21,6 +21,17 @@ const cctx = cache.getContext('2d');
 
 const seed = shotFromLocation();
 
+// Screenshot seeds may carry a camera (a zoomed framing of one moment).
+// The same transform drives the canvas in frame() and the DOM hotspot layer
+// here, so rings and pills stay glued to the scene they label. Normal play
+// has no camera, so input hit-testing is untouched.
+if (seed.camera) {
+  const { cx, cy, z } = seed.camera;
+  layer.style.transformOrigin = '0 0';
+  layer.style.transform =
+    `translate(${W / 2 - cx * z}px, ${H / 2 - cy * z}px) scale(${z})`;
+}
+
 const state = {
   step: 0,
   bookOpen: false,
@@ -336,10 +347,19 @@ function frame(now) {
 
   if (state.dirty) refreshScene();
 
+  // Camera: identity first (clearRect must cover the whole canvas), then the
+  // seeded zoom for play/puzzle shots. Wax and dust draw under the same
+  // transform so they stay on the cloth they belong to.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
+  if (seed.camera) {
+    const { cx, cy, z } = seed.camera;
+    ctx.setTransform(z, 0, 0, z, W / 2 - cx * z, H / 2 - cy * z);
+  }
   ctx.drawImage(cache, 0, 0);
   drawWax(ctx, state, time);
   drawDust(ctx, time);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
 
   requestAnimationFrame(frame);
 }
