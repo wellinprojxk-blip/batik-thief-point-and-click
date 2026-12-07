@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Batik Thief — A Dye-House Mystery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <div id="stage" data-cursor="look">
+    <canvas id="scene" width="1280" height="800"></canvas>
+    <div id="hotspot-layer" aria-hidden="true"></div>
+
+    <div id="title-banner">
+      <span class="banner-title">THE BATIK THIEF</span>
+      <span class="banner-sub">A Dye-House Mystery</span>
+    </div>
+
+    <div id="objective">
+      <span class="obj-label">Objective</span>
+      <span id="objective-text">Find the stolen festival pattern before sundown.</span>
+    </div>
+
+    <div id="story-note" hidden></div>
+
+    <div id="hud">
+      <div id="dialogue" class="panel">
+        <div id="speaker">Ibu Ratna</div>
+        <p id="line">“Someone took the festival pattern — and my best canting with it.”</p>
+      </div>
+
+      <div id="verbs" role="group" aria-label="Verbs">
+        <button type="button" class="verb" data-verb="look">
+          <span class="verb-glyph" aria-hidden="true">◉</span><span class="verb-word">Look</span>
+        </button>
+        <button type="button" class="verb" data-verb="talk">
+          <span class="verb-glyph" aria-hidden="true">❝</span><span class="verb-word">Talk</span>
+        </button>
+        <button type="button" class="verb" data-verb="use">
+          <span class="verb-glyph" aria-hidden="true">✋</span><span class="verb-word">Use</span>
+        </button>
+      </div>
+
+      <div id="inventory" class="panel">
+        <span class="inv-heading">Satchel</span>
+        <div id="inv-items"></div>
+      </div>
+
+      <div id="hint">Hover a glowing spot for its story · arrow keys move · Enter acts</div>
+    </div>
+
+    <div id="ending" hidden>
+      <div class="end-card">
+        <div class="end-eyebrow">Sundown · Kampung Pelangi</div>
+        <h1>THE PATTERN IS WHOLE</h1>
+        <p class="end-sub">The thief was the festival judge’s apprentice.</p>
+        <ol class="end-recap">
+          <li>Talked with Ibu Ratna in the dye house.</li>
+          <li>Found the brass key tucked in the torn pattern book.</li>
+          <li>Opened the pattern chest — a torn corner and a note.</li>
+          <li>Redrew the missing motif in wax on the indigo cloth.</li>
+          <li>Ibu Ratna recognised the mark and named the thief.</li>
+        </ol>
+        <p class="end-quote">“The pattern remembers every hand that touched it.” <span>— Ibu Ratna</span></p>
+        <button type="button" id="replay">Play again</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
