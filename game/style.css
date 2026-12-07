@@ -459,13 +459,14 @@ body {
   position: absolute;
   right: 24px;
   bottom: 24px;
-  width: 440px;
+  width: 480px;
   text-align: right;
   font-size: 10px;
   letter-spacing: .5px;
   color: rgba(255, 241, 210, .72);
   text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
   pointer-events: none;
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------ ending */
